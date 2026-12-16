@@ -1,0 +1,29 @@
+# local .terraform directories (contains dowloaded providers and modules)
+**/.terraform/*
+
+# .tfstate files contain sensitive credentilas and environment infrastructure states.
+# these should be stored in a secure remote backend (e.g., AWS , S3, Hashicorp cloud), never in git.
+*.tfstate
+*.tfstate.*
+
+#crash logs
+crash.log
+crash.*.log
+
+# exclude all variable files contaning sensitive credentials or envirnoment-specific values
+#* .tfvars
+*.tfvars.json
+
+#exclude automatically generated overide files
+overide.tf
+overide.tf.json
+*_override.tf
+*_override.tf.json
+
+#ignore CLI configuration files
+.terraformrc
+terraform.rc
+
+# Ingore terraform plan outputs (can contain sensitive state data)
+*tfplan*
+
