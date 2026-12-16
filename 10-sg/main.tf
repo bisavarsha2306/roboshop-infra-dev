@@ -18,7 +18,7 @@ module "sg" {
     count   = length(var.sg_name)
     source  = "git::https://github.com/bisavarsha2306/terraform-aws-sg.git?ref"
     project = var.Project
-    environment = var.Environment
+    Environment = var.Environment
     sg_name = replace(var.sg_name[count.index], "_", "-")
     vpc_id =  local.vpc_id
 }
